@@ -20,11 +20,11 @@
 	</bean>
 
 	<!-- Step 4: Add support for component scanning -->
-	<context:component-scan base-package="main.com.myApp" />
+	<context:component-scan base-package="main" />
 
 	<!-- Step 5: Add support for conversion, formatting and validation support -->
 	<mvc:annotation-driven/>
 
-	<mvc:resources mapping="/resources/**" location="/resources/"/>
+    <mvc:resources mapping="/resources/css/**" location="classpath:/css/"/>
 
 </beans>

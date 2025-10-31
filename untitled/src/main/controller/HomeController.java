@@ -1,4 +1,4 @@
-package main.com.myApp.controller;
+package main.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,7 +16,7 @@ public class HomeController
     public String showHomePage()
     {
 
-        return "/WEB-INF/viewu/formPage.jsp";
+        return "formPage";
     }
 
     @RequestMapping("/processForm")
@@ -42,7 +42,7 @@ public class HomeController
 
 
         //step3: return view page
-        return "/WEB-INF/viewu/resultPage.jsp";
+        return "resultPage";
     }
 }
 
