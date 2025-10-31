@@ -1,9 +1,14 @@
 package main.com.myApp;
 
-import main.com.myApp.controller.Student;
+import main.com.myApp.model.Product;
+import main.com.myApp.model.User;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
+import org.hibernate.query.Query;
+
+import java.util.Date;
+import java.util.List;
 
 public class CreateInstructorAndCourse {
 
@@ -13,7 +18,8 @@ public class CreateInstructorAndCourse {
     // define the Session factory
     SessionFactory sessionFactory = new Configuration()
             .configure("hibernate-config.xml")
-            .addAnnotatedClass(Student.class)
+            .addAnnotatedClass(Product.class)
+            .addAnnotatedClass(User.class)
             .buildSessionFactory();
 
     //define session
@@ -21,17 +27,24 @@ public class CreateInstructorAndCourse {
 
         try {
 
-            Student student = new Student("John", "Smith");
+
         //open the transaction
         session.beginTransaction();
 
-        //retrieve object from database
 
+            Product product = new Product(
+                    "iPhone 16",
+                    "Latest Apple smartphone",
+                    55000.0,
+                    10,
+                    "Apple",
+                    new Date()
+            );
 
-            session.save(student);
-        //commit the changes
-        session.getTransaction().commit();
-    }catch (Exception exception)
+            session.save(product);
+            session.getTransaction().commit();
+
+        }catch (Exception exception)
     {
         exception.printStackTrace();
     }finally {
